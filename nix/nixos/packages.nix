@@ -7,6 +7,7 @@
 
       permittedInsecurePackages = [
         "electron-39.8.10"
+        "pnpm-10.29.2"
       ];
     };
     overlays = [
@@ -63,7 +64,7 @@
       mongodb-compass
       dpkg
       rustdesk
-      elixir
+      beamPackages.elixir
       #      nodePackages_22."@angular/cli"
 
       # Version Control
@@ -123,6 +124,8 @@
       winboat
       modrinth-app
       steam
+      hydralauncher
+      inputs.f69.packages.${system}.default 
 
       # Web Browsers
       vivaldi
@@ -134,7 +137,7 @@
 
       # Note Taking
       obsidian
-      logseq
+      #logseq
       chronicler
       
       # Download Utilities
@@ -153,7 +156,7 @@
       blockbench
 
       # Mic Config
-      bluyeti-linux
+      blueyeti-linux
        
       # Pokemon
       pokemon-colorscripts
@@ -172,5 +175,15 @@
     nerd-fonts.jetbrains-mono
   ];
 
-  udev.packages = with pkgs; [ blueyeti-linux ];
+  systemd.user.services.blueyeti-autoconfig = {
+    description = "Blue Yeti Auto-Configure";
+    wantedBy = [ "default.target" ];
+    after = [ "sound.target" ];
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.blueyeti-linux}/bin/blueyeti-cli preset silent_monitor";
+    };
+  };
+  
+  
 }

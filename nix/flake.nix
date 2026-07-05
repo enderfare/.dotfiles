@@ -6,13 +6,15 @@
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.05";
     millennium.url = "github:SteamClientHomebrew/Millennium?dir=packages/nix";
+    f69.url = "github:Moordp/F69";
+
   };
 
   outputs =
     { self, nixpkgs, nixpkgs-stable, ... }@inputs:
 
     let
-      system = "x86_64-linux";
+        system = "x86_64-linux";
     in
     {
       overlays.default = final: prev: {
@@ -32,9 +34,10 @@
 
         modules = [
           ({ ... }: {
+            
             nixpkgs.overlays = [ self.overlays.default ];
           })
-
+            
           inputs.minegrub-world-sel-theme.nixosModules.default
           ./nixos/configuration.nix
         ];
