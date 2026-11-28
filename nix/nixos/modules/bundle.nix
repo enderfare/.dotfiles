@@ -11,10 +11,10 @@
     ./shell.nix
     ./sound.nix
     ./users.nix
-    #./virtmanager.nix
+    ./virtmanager.nix
     ./xserver.nix
     ./firewall.nix
     ./services.nix
-    ./obs.nix
+    #./obs.nix
   ];
 }

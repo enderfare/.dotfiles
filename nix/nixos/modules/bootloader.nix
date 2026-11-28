@@ -17,7 +17,7 @@
         device = "nodev";
         efiSupport = true;
         extraEntries = ''
-          
+
           menuentry "Reboot" --class kali {
           reboot
           }

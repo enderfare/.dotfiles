@@ -5,79 +5,49 @@
     config = {
       allowUnfree = true;
 
-      permittedInsecurePackages = [
-        "electron-39.8.10"
-        "pnpm-10.29.2"
-      ];
+      permittedInsecurePackages = ["electron-39.8.10"];
     };
     overlays = [
       # Millennium overlay
       inputs.millennium.overlays.default
 
-      # Your existing overlay
-      (final: prev: {
-        lombokEclipse =
-          with prev.eclipses;
-          eclipseWithPlugins {
-            eclipse = eclipse-java;
-            jvmArgs = [
-              "-javaagent:/home/beta/.m2/repository/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar"
-            ];
-            plugins = [ ];
-          };
-      })
+    
     ];
 
   };
 
   programs = {
-    # ===================== ENABLE JAVA GLOBALLY =====================
-    java = {
-      enable = true;
-      package = pkgs.openjdk25; # OpenJDK 25
-    };
     # ===================== ENABLE MILLENIUM ON STEAM ================
     steam = {
       enable = true;
       package = pkgs.millennium-steam;
     };
+    direnv = {
+      enable = true;
+      nix-direnv.enable = true; # caches the shell so it loads fast
+    };
+    kdeconnect = {
+        enable = true;
+    };
   };
   environment = {
     systemPackages = with pkgs; [
       # Development Tools
-      python3
       git
-      gcc
-      zig
-      zls
-      bun
       nixfmt
       nixfmt-tree
-      cmake
-      nodejs
-      pnpm
-      sqlc
-      dbeaver-bin
-      go
-      # openjdk                  # <--- REMOVED: now provided globally by programs.java
-      jetbrains.idea-oss # will find JDK 21 automatically
-      mongodb-compass
       dpkg
       rustdesk
       beamPackages.elixir
-      #      nodePackages_22."@angular/cli"
-
+      
       # Version Control
       lazygit
-      #ggc
+      
 
       # Text Editors & IDEs
       neovim
       vscode
       zed-editor
-      #eclipses.eclipse-java
-      #lombok
-      lombokEclipse
 
       # System Utilities
       direnv
@@ -93,7 +63,6 @@
       btop
       dysk
       easyeffects
-      #      fgalaxy
 
       # Terminal Utilities
       fastfetch
@@ -122,10 +91,10 @@
       wine64
       winetricks
       winboat
-      modrinth-app
+      #modrinth-app
       steam
       hydralauncher
-      inputs.f69.packages.${system}.default 
+      inputs.f69.packages.${system}.default
 
       # Web Browsers
       vivaldi
@@ -137,9 +106,9 @@
 
       # Note Taking
       obsidian
-      #logseq
+      logseq
       chronicler
-      
+
       # Download Utilities
       qbittorrent
       yt-dlp
@@ -157,7 +126,7 @@
 
       # Mic Config
       blueyeti-linux
-       
+
       # Pokemon
       pokemon-colorscripts
     ];
@@ -184,6 +153,5 @@
       ExecStart = "${pkgs.blueyeti-linux}/bin/blueyeti-cli preset silent_monitor";
     };
   };
-  
-  
+
 }

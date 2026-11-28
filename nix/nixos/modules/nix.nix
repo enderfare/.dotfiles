@@ -19,7 +19,10 @@
 
     # Nix settings
     settings = {
-      experimental-features = "nix-command flakes"; # Enable flakes and new CLI
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ]; # Enable flakes and new CLI
       auto-optimise-store = true; # Automatically deduplicate and optimize store
     };
   };

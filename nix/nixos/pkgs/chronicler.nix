@@ -1,37 +1,80 @@
 # chronicler.nix
-{ lib, stdenv, fetchurl, dpkg, autoPatchelfHook, makeWrapper
-, wrapGAppsHook3                          # <-- new
-, glib, gtk3, webkitgtk_4_1, libsoup_3, openssl, zlib
-, pango, cairo, gdk-pixbuf, atk, libappindicator-gtk3
-, libx11, libxcomposite, libxdamage, libxext, libxfixes
-, libxrender, libxrandr, libxcb
-, libxkbcommon, libdrm, mesa
-, gsettings-desktop-schemas              # <-- new
-, fontconfig, liberation_ttf             # <-- new
+{
+  lib,
+  stdenv,
+  fetchurl,
+  dpkg,
+  autoPatchelfHook,
+  makeWrapper,
+  wrapGAppsHook3, # <-- new
+  glib,
+  gtk3,
+  webkitgtk_4_1,
+  libsoup_3,
+  openssl,
+  zlib,
+  pango,
+  cairo,
+  gdk-pixbuf,
+  atk,
+  libappindicator-gtk3,
+  libx11,
+  libxcomposite,
+  libxdamage,
+  libxext,
+  libxfixes,
+  libxrender,
+  libxrandr,
+  libxcb,
+  libxkbcommon,
+  libdrm,
+  mesa,
+  gsettings-desktop-schemas, # <-- new
+  fontconfig,
+  liberation_ttf, # <-- new
 }:
 
 stdenv.mkDerivation rec {
   pname = "chronicler";
-  version = "0.54.0";                   
+  version = "0.62.1";
   src = fetchurl {
     url = "https://github.com/mak-kirkland/chronicler/releases/download/v${version}-alpha/Chronicler_${version}_amd64.deb";
-    hash = "sha256-nG/ux2Ss2cFlytiuMANbN+8tetbnXqqMm1LCOfSEXJg=";
+    hash = "sha256-3jn2eGjvMWns2Fswr4e4bj5ji8mqbeHVFD5mqTcA3SQ=";
   };
 
   nativeBuildInputs = [
     dpkg
     autoPatchelfHook
     makeWrapper
-    wrapGAppsHook3          # provides the GTK runtime wrapping
+    wrapGAppsHook3 # provides the GTK runtime wrapping
   ];
 
   buildInputs = [
-    glib gtk3 webkitgtk_4_1 libsoup_3 openssl zlib
-    pango cairo gdk-pixbuf atk libappindicator-gtk3
-    libx11 libxcomposite libxdamage libxext libxfixes
-    libxrender libxrandr libxcb libxkbcommon libdrm mesa
+    glib
+    gtk3
+    webkitgtk_4_1
+    libsoup_3
+    openssl
+    zlib
+    pango
+    cairo
+    gdk-pixbuf
+    atk
+    libappindicator-gtk3
+    libx11
+    libxcomposite
+    libxdamage
+    libxext
+    libxfixes
+    libxrender
+    libxrandr
+    libxcb
+    libxkbcommon
+    libdrm
+    mesa
     gsettings-desktop-schemas
-    fontconfig liberation_ttf
+    fontconfig
+    liberation_ttf
   ];
 
   unpackPhase = ''
@@ -63,9 +106,9 @@ stdenv.mkDerivation rec {
 
   meta = with lib; {
     description = "Chronicler – free, offline worldbuilding tool and local wiki";
-    homepage    = "https://github.com/mak-kirkland/chronicler";
-    license     = licenses.free;
-    platforms   = [ "x86_64-linux" ];
+    homepage = "https://github.com/mak-kirkland/chronicler";
+    license = licenses.free;
+    platforms = [ "x86_64-linux" ];
     mainProgram = "chronicler";
   };
 }

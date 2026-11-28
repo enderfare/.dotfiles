@@ -1,4 +1,12 @@
-{ stdenv, lib, python3, python3Packages, alsa-utils, fetchFromGitHub, makeWrapper }:
+{
+  stdenv,
+  lib,
+  python3,
+  python3Packages,
+  alsa-utils,
+  fetchFromGitHub,
+  makeWrapper,
+}:
 
 let
   pname = "blueyeti-linux";
@@ -25,42 +33,42 @@ stdenv.mkDerivation rec {
   doCheck = false;
 
   installPhase = ''
-    mkdir -p $out/bin
-    mkdir -p $out/lib/python3.10/site-packages
-    mkdir -p $out/lib/udev/rules.d
-    mkdir -p $out/lib/systemd/user
-    mkdir -p $out/share/applications
+        mkdir -p $out/bin
+        mkdir -p $out/lib/python3.10/site-packages
+        mkdir -p $out/lib/udev/rules.d
+        mkdir -p $out/lib/systemd/user
+        mkdir -p $out/share/applications
 
-    # Install Python package
-    cp -r $src/blueyeti $out/lib/python3.10/site-packages/
+        # Install Python package
+        cp -r $src/blueyeti $out/lib/python3.10/site-packages/
 
-    # Install CLI and GUI scripts
-    makeWrapper "${python3}/bin/python3" "$out/bin/blueyeti-cli" \
-      --set PYTHONPATH "$out/lib/python3.10/site-packages:$PYTHONPATH" \
-      --add-flags "-m blueyeti.cli"
+        # Install CLI and GUI scripts
+        makeWrapper "${python3}/bin/python3" "$out/bin/blueyeti-cli" \
+          --set PYTHONPATH "$out/lib/python3.10/site-packages:$PYTHONPATH" \
+          --add-flags "-m blueyeti.cli"
 
-    makeWrapper "${python3}/bin/python3" "$out/bin/blueyeti-gui" \
-      --set PYTHONPATH "$out/lib/python3.10/site-packages:$PYTHONPATH" \
-      --add-flags "-m blueyeti.gui"
+        makeWrapper "${python3}/bin/python3" "$out/bin/blueyeti-gui" \
+          --set PYTHONPATH "$out/lib/python3.10/site-packages:$PYTHONPATH" \
+          --add-flags "-m blueyeti.gui"
 
-    # Install udev rules
-    cp $src/70-blueyeti.rules $out/lib/udev/rules.d/
+        # Install udev rules
+        cp $src/70-blueyeti.rules $out/lib/udev/rules.d/
 
-    # Install systemd service
-    cp $src/blueyeti-autoconfig.service $out/lib/systemd/user/
+        # Install systemd service
+        cp $src/blueyeti-autoconfig.service $out/lib/systemd/user/
 
-    # Install desktop file
-    cat > $out/share/applications/blueyeti.desktop <<EOF
-[Desktop Entry]
-Name=Blue Yeti Control
-Comment=Control your Blue Yeti microphone
-Exec=$out/bin/blueyeti-gui
-Icon=audio-input-microphone
-Terminal=false
-Type=Application
-Categories=AudioVideo;Audio;Settings;
-Keywords=microphone;yeti;blue;audio;sidetone;
-EOF
+        # Install desktop file
+        cat > $out/share/applications/blueyeti.desktop <<EOF
+    [Desktop Entry]
+    Name=Blue Yeti Control
+    Comment=Control your Blue Yeti microphone
+    Exec=$out/bin/blueyeti-gui
+    Icon=audio-input-microphone
+    Terminal=false
+    Type=Application
+    Categories=AudioVideo;Audio;Settings;
+    Keywords=microphone;yeti;blue;audio;sidetone;
+    EOF
   '';
 
   meta = with lib; {

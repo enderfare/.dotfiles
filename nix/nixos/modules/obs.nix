@@ -14,14 +14,14 @@
       wlrobs
       obs-backgroundremoval
       obs-pipewire-audio-capture
-      obs-move-transition
+      #obs-move-transition
       obs-gstreamer
       obs-vkcapture
       obs-tuna
       obs-source-clone
-      obs-shaderfilter
+      #obs-shaderfilter
       obs-plugin-countdown
-      obs-pipewire-audio-capture  
+      obs-pipewire-audio-capture
       obs-advanced-masks
       obs-dir-watch-media
       input-overlay

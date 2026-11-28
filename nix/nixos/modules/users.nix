@@ -14,11 +14,24 @@
           "docker"
         ];
         packages = with pkgs; [
-          kdePackages.kate
-          #  thunderbird
         ];
         shell = pkgs.zsh;
       };
+      tere = {
+        isNormalUser = true;
+        description = "tere";
+        extraGroups = [
+          "networkmanager"
+          "wheel"
+          "input"
+          "aria2"
+        ];
+        packages = with pkgs; [
+          vivaldi
+        ];
+        shell = pkgs.zsh;
+      };
+
     };
     groups = {
       docker = {
